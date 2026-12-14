@@ -1,0 +1,31 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+cache/
+.pytest_cache/
+*.log
+
+host/bin/
+host/obj/
+setup/out/
+setup/payload/
+
+# local data, backups, notes and keys — never publish
+data/
+keys/
+_backup/
+.claude/
+HANDOFF.md
+_handoff_*.md
+fa-review.md
+shots/
+/SolGlance-Setup.exe
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+host/pub-*/

@@ -1,0 +1,10 @@
+# The card runs on the Python standard library. These packages are optional.
+# pywebview opens a borderless, always-on-top window (Edge WebView2 on Windows).
+# If it does not install, use:  python app.py --browser
+pywebview>=5.1
+# websocket-client enables the live CoinGecko price stream (paid plans only).
+# Without it the card falls back to REST polling.
+websocket-client>=1.7
+
+# Devnet demo faucet: keypair and transfer signing (server-side only).
+solders>=0.21

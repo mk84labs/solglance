@@ -1,0 +1,6 @@
+# Hosted demo only. The desktop window package is not needed on a server, and the app
+# runs on the standard library otherwise.
+websocket-client>=1.7
+
+# Devnet demo faucet: keypair and transfer signing (server-side only).
+solders>=0.21

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolGlance · Request</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body.cust-body { background: radial-gradient(1000px 620px at 76% 4%, rgba(58, 88, 156, 0.2), transparent 62%), radial-gradient(820px 560px at 12% 96%, rgba(96, 66, 158, 0.14), transparent 66%), linear-gradient(180deg, #0a1020, #060a14); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 18px; box-sizing: border-box; }
+    .cust-card { position: relative; width: min(460px, 100%); min-height: min(680px, 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 34px 26px 26px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; background: rgba(13, 20, 38, 0.68); backdrop-filter: blur(20px) saturate(115%); -webkit-backdrop-filter: blur(20px) saturate(115%); box-shadow: 0 24px 60px rgba(3, 8, 20, 0.55); }
+    .cust-drag { position: absolute; top: 0; left: 0; right: 56px; height: 30px; -webkit-app-region: drag; }
+    .cust-close { position: absolute; top: 8px; right: 10px; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; -webkit-app-region: no-drag; }
+    .cust-close:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .cust-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .cust-shop { margin: 0 0 4px; color: var(--brass); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+    .cust-desc { max-width: 92%; margin: 4px auto 0; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+    .cust-fiat { margin: 6px 0 2px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+    .cust-token { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--brass); }
+    .cust-tokenrow { display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .cust-tokenrow .cust-token { margin: 0 0 8px; }
+    .cust-tokenrow .tokenlogo { width: 20px; height: 20px; margin-bottom: 8px; }
+    .cust-tokens { margin: 0 0 8px; }
+    .cust-rate { margin: 0 0 8px; color: var(--muted); font-size: 11.5px; }
+    .cust-qr { margin: 4px 0 8px; }
+    .cust-qr svg { width: 240px; height: 240px; border-radius: 16px; box-shadow: 0 12px 34px rgba(3, 8, 20, 0.6); }
+    .cust-scan { margin: 0; color: var(--muted); font-size: 13px; }
+    .cust-timer { margin: 10px 0 0; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+    .cust-valid { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .cust-check { width: 88px; height: 88px; }
+    .cust-check circle { fill: none; stroke: var(--up); stroke-width: 3; stroke-dasharray: 170; animation: cust-draw 0.5s ease-out both; }
+    .cust-check path { fill: none; stroke: var(--up); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 36; animation: cust-draw 0.35s 0.4s ease-out both; }
+    .cust-paid-title { margin: 8px 0 0; color: var(--up); font-size: 26px; font-weight: 800; }
+    .cust-paid-amount { margin: 4px 0 0; font-size: 30px; font-weight: 700; }
+    .cust-demo { margin: 10px 0 0; color: var(--down); font-size: 12.5px; font-weight: 700; }
+    .cust-ready-title { margin: 10px 0 0; color: var(--muted); font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+    .cust-logo { width: 56px; height: 56px; border-radius: 14px; opacity: 0.95; }
+    .cust-note { margin: 10px 0 0; padding: 8px 10px; padding-inline-end: 46px; border: 1px solid color-mix(in srgb, #d9a441 45%, var(--line)); border-radius: 10px; background: color-mix(in srgb, #d9a441 10%, transparent); color: #e0b45b; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+    .cust-extra { margin: 6px 0 0; color: var(--up); font-size: 13px; font-weight: 700; }
+    .cust-requested { margin: 6px 0 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .cust-label, .cust-time { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .cust-lang { position: absolute; bottom: 12px; inset-inline-end: 12px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper-2); color: var(--muted); cursor: pointer; }
+    .cust-lang:hover { color: var(--brass); border-color: var(--brass); }
+    .cust-langs { position: absolute; bottom: 52px; inset-inline-end: 12px; margin: 0; padding: 6px; list-style: none; min-width: 96px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); box-shadow: 0 12px 30px rgba(3, 8, 20, 0.5); }
+    .cust-langs button { display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+    .cust-langs button:hover, .cust-langs button[aria-current="true"] { background: var(--brass-soft); color: var(--brass); }
+    [hidden] { display: none !important; }
+    @keyframes cust-draw { from { stroke-dashoffset: 170; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cust-check circle, .cust-check path { animation: none; stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body class="cust-body">
+  <main class="cust-card">
+    <div class="cust-drag" aria-hidden="true"></div>
+    <p class="devnet-badge" id="cust-devnet" hidden>DEVNET · test money</p>
+    <button type="button" class="cust-close" id="cust-close" aria-label="Close">×</button>
+    <section id="cust-live">
+      <p class="cust-shop" id="cust-shop" hidden></p>
+      <p class="cust-title" id="cust-title"></p>
+      <p class="cust-desc" id="cust-desc" hidden></p>
+      <p class="cust-fiat num" id="cust-fiat"></p>
+      <div class="cust-tokenrow">
+        <img class="tokenlogo" id="cust-token-logo" alt="" hidden>
+        <p class="cust-token num" id="cust-token"></p>
+      </div>
+      <div class="tokenseg cust-tokens" id="cust-tokens" role="group" hidden></div>
+      <p class="cust-rate" id="cust-rate" hidden></p>
+      <div class="cust-qr" id="cust-qr"></div>
+      <p class="cust-scan" id="cust-scan"></p>
+      <p class="cust-timer num" id="cust-timer"></p>
+      <p class="cust-valid" id="cust-valid"></p>
+      <p class="cust-note" id="cust-note" hidden></p>
+    </section>
+    <section id="cust-paid" hidden>
+      <svg class="cust-check" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21"></circle>
+        <path d="M14.5 24.5l6.5 6.5 12-13"></path>
+      </svg>
+      <p class="cust-paid-title" id="cust-paid-title"></p>
+      <p class="cust-requested" id="cust-requested"></p>
+      <p class="cust-paid-amount num" id="cust-paid-amount"></p>
+      <p class="cust-extra" id="cust-extra" hidden></p>
+      <p class="cust-demo" id="cust-demo" hidden></p>
+      <p class="cust-label" id="cust-label" hidden></p>
+      <p class="cust-time num" id="cust-time"></p>
+    </section>
+    <section id="cust-ready" hidden>
+      <img class="cust-logo" src="logo.png" alt="SolGlance">
+      <p class="cust-ready-title" id="cust-ready-title"></p>
+    </section>
+    <button type="button" class="cust-lang" id="cust-lang" aria-label="Language" aria-haspopup="listbox" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.2"/><ellipse cx="8" cy="8" rx="2.9" ry="6.3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="1.7" y1="8" x2="14.3" y2="8" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <ul class="cust-langs" id="cust-langs" role="listbox" hidden></ul>
+  </main>
+  <script src="vendor/qrcode-generator.js"></script>
+  <script type="module" src="customer.js"></script>
+</body>
+</html>

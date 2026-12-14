@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: solglance
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-hosted.txt
+    startCommand: python app.py --serve
+    envVars:
+      - key: SOLGLANCE_PUBLIC
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.6"

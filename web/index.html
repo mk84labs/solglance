@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){var t="dark";try{var s=localStorage.getItem("solglanceTheme");if(s==="light")t="light";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolGlance</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <script>(function(){var s=new URLSearchParams(location.search).get("shell");document.body.classList.add("shell-"+(s==="py"?"py":s==="app"?"app":s==="layer"?"layer":"desk"));})();</script>
+  <main class="card">
+    <div class="conn-banner" id="conn-banner" hidden data-i18n="connIssue"></div>
+    <header>
+      <div class="brand pywebview-drag-region">
+        <img class="mark brand-logo" src="logo.png" alt="" aria-hidden="true">
+        <h1 data-i18n="appName">SolGlance</h1>
+      </div>
+      <p id="chrome-date" class="chrome-date" hidden></p>
+      <div class="chrome" id="chrome">
+        <button type="button" id="fold" class="chrome-btn" aria-hidden="false">
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><polyline points="2.5,4.5 6,8 9.5,4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="help" class="chrome-btn" aria-pressed="false" data-i18n-label="tabLearn">
+          <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5.7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 5.4a1.7 1.7 0 1 1 2.4 1.6c-.5.25-.8.6-.8 1.15v.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="10.15" r=".85" fill="currentColor"/></svg>
+        </button>
+        <div class="settings" id="settings-wrap">
+        <button type="button" id="settings" class="chrome-btn" aria-haspopup="true" aria-expanded="false" aria-controls="settings-pop">
+          <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><line x1="1.6" y1="3.5" x2="12.4" y2="3.5"/><line x1="1.6" y1="7" x2="12.4" y2="7"/><line x1="1.6" y1="10.5" x2="12.4" y2="10.5"/></g><g fill="currentColor"><circle cx="4.6" cy="3.5" r="1.7"/><circle cx="9.4" cy="7" r="1.7"/><circle cx="5.6" cy="10.5" r="1.7"/></g></svg>
+        </button>
+        <div id="settings-pop" class="settings-pop" hidden>
+          <label>
+            <span data-i18n="language">Language</span>
+            <div class="dd" id="lang-dd">
+              <button type="button" id="lang" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list"></button>
+              <ul id="lang-list" class="dd-list" role="listbox" hidden></ul>
+            </div>
+          </label>
+          <label>
+            <span data-i18n="calendar">Calendar</span>
+            <div class="dd" id="cal-dd">
+              <button type="button" id="cal" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cal-list"></button>
+              <ul id="cal-list" class="dd-list" role="listbox" hidden></ul>
+            </div>
+          </label>
+          <label>
+            <span data-i18n="theme" id="theme-label">Theme</span>
+            <div class="theme-seg" role="group" aria-labelledby="theme-label">
+              <button type="button" data-theme-set="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
+              <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+            </div>
+          </label>
+          <label class="sound-row">
+            <span data-i18n="sound">Sound</span>
+            <input type="checkbox" id="sound-toggle" checked>
+          </label>
+          <label>
+            <span data-i18n="shopName">Shop name</span>
+            <input id="shop-name" type="text" maxlength="40" dir="auto" autocomplete="off" data-i18n-placeholder="shopNamePh">
+          </label>
+          <label>
+            <span data-i18n="network">Network</span>
+            <div class="theme-seg" role="group">
+              <button type="button" data-network-set="mainnet" aria-pressed="true" data-i18n="networkMain">Mainnet</button>
+              <button type="button" data-network-set="devnet" aria-pressed="false" data-i18n="networkDevnet">Devnet</button>
+            </div>
+          </label>
+          <div class="accept-tokens">
+            <span data-i18n="acceptedTokens">Accepted tokens</span>
+            <div class="tokenseg" id="accept-tokens" role="group"></div>
+            <span class="fine tokenverify" data-i18n="tokensVerified">Verified on Jupiter and CoinGecko</span>
+          </div>
+          <button type="button" id="settings-save" class="settings-save" data-i18n="noteSave">Save</button>
+        </div>
+        </div>
+      </div>
+      <div class="winbtns">
+        <button type="button" id="pin"></button>
+        <button type="button" id="min"></button>
+        <button type="button" id="close"></button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-home" role="tab" aria-selected="true" data-i18n="tabHome">Home</button>
+      <button type="button" id="tab-pay" role="tab" aria-selected="false" data-i18n="tabPay">Request</button>
+      <button type="button" id="tab-wallet" role="tab" aria-selected="false" data-i18n="tabWallet">Wallet</button>
+      <button type="button" id="tab-sol" role="tab" aria-selected="false" data-i18n="tabSol">Solana</button>
+      <button type="button" id="tab-what" role="tab" aria-selected="false" data-i18n="tabWhat">What if</button>
+    </div>
+
+    <div class="main">
+      <section id="panel-home" role="tabpanel">
+        <div class="today" id="today">
+          <div class="clock-col">
+            <canvas id="clock-canvas" class="spaceclock" width="124" height="140" aria-hidden="true"></canvas>
+            <div class="datelink" id="today-date"></div>
+          </div>
+          <div class="today-side">
+            <div class="minical" id="minical">
+              <div class="mini-head">
+                <button type="button" id="mini-prev" class="minibtn" aria-label="Previous month">‹</button>
+                <button type="button" id="mini-title" class="mini-title" aria-live="polite"></button>
+                <button type="button" id="mini-next" class="minibtn" aria-label="Next month">›</button>
+                <button type="button" id="mini-today" class="mini-today" data-i18n="today" hidden>Today</button>
+              </div>
+              <div class="mini-grid" id="mini-grid"></div>
+              <div class="note-tip" id="note-tip" role="tooltip" hidden><p class="note-tip-day" id="note-tip-day"></p><p class="note-tip-text" id="note-tip-text" dir="auto"></p></div>
+              <div class="note-pop" id="note-pop" hidden>
+                <p class="note-day" id="note-day"></p>
+                <textarea id="note-text" rows="3" maxlength="500"></textarea>
+                <div class="note-actions">
+                  <button type="button" id="note-save" class="texty">Save</button>
+                  <button type="button" id="note-del" class="texty">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cal-wrap" hidden>
+          <div class="cal quiet">
+            <div class="cal-head">
+              <button type="button" id="cal-prev"></button>
+              <div>
+                <div id="cal-title" class="cal-title"></div>
+                <div id="cal-full" class="cal-full"></div>
+              </div>
+              <button type="button" id="cal-next"></button>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+          </div>
+        </div>
+
+        <div class="wcard quiet wcompact" id="w-card">
+          <span class="wglyph" id="w-glyph" aria-hidden="true"></span>
+          <span class="wtemp num" id="w-temp"></span>
+          <span class="wcond" id="w-cond"></span>
+          <span class="wplace" id="w-place"></span>
+          <button type="button" id="w-more" class="wmore" aria-expanded="false" aria-controls="w-detail">▾</button>
+          <div class="wdetail" id="w-detail" hidden>
+            <p class="wmeta" id="w-meta"></p>
+            <div class="wdays" id="w-days"></div>
+            <div class="wfoot">
+              <button type="button" id="w-change" class="texty" data-i18n="changePlace">Change</button>
+            </div>
+            <div class="wsearch" id="w-search" hidden>
+              <input id="w-q" dir="auto" autocomplete="off" data-i18n-placeholder="placePh">
+              <div class="menu" id="w-results" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gstats" id="gstats">
+          <div class="gstat" id="g-fng"><span class="k" data-i18n="fngTitle"></span><b class="num" id="g-fng-v"></b><small id="g-fng-s"></small></div>
+          <div class="gstat" id="g-mcap"><span class="k" data-i18n="mcapTitle"></span><b class="num" id="g-mcap-v"></b><small id="g-mcap-s"></small></div>
+          <div class="gstat" id="g-btc"><span class="k" data-i18n="btcDomTitle"></span><b class="num" id="g-btc-v"></b><small id="g-btc-s"></small></div>
+        </div>
+
+        <div class="solrow" id="solrow">
+          <span class="mark" id="sol-mark" aria-hidden="true"></span><b>SOL</b>
+          <span class="num" id="sol-price"></span>
+          <small class="chgpill" id="sol-chg"></small>
+          <small class="fine" id="sol-mcap"></small>
+        </div>
+
+        <div class="favs quiet">
+          <div class="whead">
+            <div class="favlist-dd">
+              <button type="button" id="favlist-btn" class="k favlist-btn" aria-haspopup="true" aria-expanded="false" aria-controls="favlist-menu"></button>
+              <ul id="favlist-menu" class="favmenu" hidden></ul>
+            </div>
+            <button type="button" id="live-refresh" class="live-pill">
+              <i aria-hidden="true"></i><span id="live-age"></span>
+              <svg class="live-ico" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3.5H9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="fav-edit" class="texty" data-i18n="favsEdit"></button>
+          </div>
+          <ul id="fav-list" class="favlist"></ul>
+          <div class="combo" id="fav-combo" hidden>
+            <input id="fav-q" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh">
+            <div class="menu" id="fav-menu" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-wallet" role="tabpanel" hidden>
+        <div class="ccard" id="connect-page" hidden>
+          <h2 data-i18n="connectTitle"></h2>
+          <p class="fine" data-i18n="connectLead"></p>
+          <div class="cgrid" id="connect-list"></div>
+          <div class="cqr" id="connect-qr" hidden>
+            <button type="button" class="cact" id="connect-qr-btn" data-i18n="connectQr"></button>
+            <div class="cqr-box" id="connect-qr-box" hidden>
+              <div class="cqr-code" id="connect-qr-code"></div>
+              <p class="fine" id="connect-qr-msg" aria-live="polite"></p>
+              <button type="button" class="cact" id="connect-qr-cancel" data-i18n="connectQrCancel"></button>
+            </div>
+          </div>
+          <p class="fine" data-i18n="connectBack"></p>
+          <p class="done" id="connect-done" hidden></p>
+        </div>
+        <div class="walletbook" id="walletbook" hidden>
+          <div class="walletbar">
+            <button type="button" id="walletpick-btn" class="walletpick" aria-haspopup="listbox" aria-expanded="false">
+              <span class="wpick-name" id="walletpick-name"></span>
+              <span class="wchip-amt" id="walletpick-amt"></span>
+              <span class="wpick-chev" aria-hidden="true">▾</span>
+            </button>
+            <button type="button" id="wallet-request" class="wallet-request" data-i18n="walletRequest" hidden>Request</button>
+            <button type="button" id="wallet-copy" class="icon-btn" hidden>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5V4.5a1.5 1.5 0 0 1 1.5-1.5h6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </button>
+            <button type="button" id="refresh" class="icon-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3.5H9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="connect-bar" class="icon-btn" hidden data-i18n-label="connectWallet">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.7" y="3.9" width="12.6" height="8.6" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 8.2h2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.2" cy="8.2" r="1" fill="currentColor"/></svg>
+            </button>
+            <button type="button" id="wallet-add-btn" class="wallet-add-btn">＋</button>
+          </div>
+          <div class="wpick-menu" id="walletpick-menu" role="listbox" hidden></div>
+          <div class="wname" id="wname" hidden>
+            <input id="wname-input" maxlength="24" dir="auto" autocomplete="off" data-i18n-placeholder="walletNamePh">
+            <div class="wname-actions">
+              <button type="button" id="wname-cancel" class="texty" data-i18n="close"></button>
+              <button type="button" id="wname-save" class="texty" data-i18n="noteSave"></button>
+            </div>
+          </div>
+        </div>
+        <form id="lookup" class="lookup" hidden>
+          <input id="address" dir="ltr" autocomplete="off" spellcheck="false" data-i18n-placeholder="addressPh" placeholder="Public Solana address">
+          <button type="submit" id="show" data-i18n="walletAdd">Add</button>
+          <button type="button" id="connect" class="icon-btn" hidden data-i18n-label="connectWallet">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.7" y="3.9" width="12.6" height="8.6" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 8.2h2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.2" cy="8.2" r="1" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="lookup-cancel" class="texty" data-i18n="lookupCancel">Cancel</button>
+        </form>
+        <p class="fine" data-i18n="publicOnly"></p>
+        <p id="alert" class="alert" hidden></p>
+        <div id="empty">
+          <h2 data-i18n="emptyTitle"></h2>
+          <p data-i18n="emptyBody"></p>
+          <button type="button" id="try-sample" class="trysample" data-i18n="trySample"></button>
+        </div>
+        <div id="wallet-out" hidden>
+          <p id="wallet-summary" class="summary"></p>
+          <div class="row-end">
+            <span class="live-pill" id="wallet-live" hidden><i aria-hidden="true"></i><span data-i18n="liveNow">Live</span></span>
+          </div>
+          <p class="k" data-i18n="worthNow"></p>
+          <p class="big num" id="worth"></p>
+          <p class="note" id="worth-note"></p>
+          <div class="pshare" id="pshare" hidden></div>
+          <h2 class="sub" data-i18n="holdings"></h2>
+          <div id="holdings"></div>
+          <div id="replay-section" hidden>
+            <h2 class="sub" data-i18n="replayTitle"></h2>
+            <div class="pnlstrip" id="pnl-strip" hidden>
+              <div class="pnl-cell">
+                <span data-i18n="pnlRealized">Realized PnL</span>
+                <b class="num" id="pnl-realized"></b>
+              </div>
+              <div class="pnl-cell">
+                <span data-i18n="pnlUnrealized">Unrealized PnL</span>
+                <b class="num" id="pnl-unrealized"></b>
+              </div>
+              <p class="fine pnl-caption" data-i18n="pnlCaption">CoinGecko Wallet PnL</p>
+            </div>
+            <p class="fine" data-i18n="replayLead"></p>
+            <div id="replay-cards" class="replay"></div>
+            <p class="fine" id="replay-loading" hidden data-i18n="working"></p>
+<p class="fine alert" id="replay-error" role="alert" hidden data-i18n="replayFailed"></p>
+            <p class="fine" id="replay-empty" hidden data-i18n="replayEmpty"></p>
+            <p class="fine" data-i18n="replaySrc"></p>
+          </div>
+          <div id="tx-section" hidden>
+            <h2 class="sub" data-i18n="latestTxs"></h2>
+            <div id="txs" class="txlist"></div>
+          </div>
+          <details class="calc-info" id="calc-info" hidden>
+            <summary data-i18n="calcTitle"></summary>
+            <p class="fine" id="calc-worth"></p>
+          </details>
+          <p class="fine"><a id="explorer" target="_blank" rel="noopener" data-i18n="viewExplorer"></a></p>
+        </div>
+      </section>
+
+      <section id="panel-pay" role="tabpanel" hidden>
+        <p class="pay-offline" id="pay-offline" role="status" hidden data-i18n="payOffline"></p>
+        <p class="fine pay-lead" data-i18n="payLead"></p>
+        <p class="fine paytoday" id="pay-today" hidden aria-live="polite"></p>
+        <ul class="payhistory" id="pay-history" hidden></ul>
+        <p class="devnet-badge" id="pay-devnet" hidden data-i18n="devnetBadge">DEVNET · test money</p>
+        <form id="pay-form" class="stack">
+          <label data-i18n="payAddress"></label>
+          <div class="payaddr">
+            <input id="pay-address" dir="ltr" autocomplete="off" spellcheck="false" data-i18n-placeholder="payAddressPh">
+            <button type="button" id="pay-addr-save" class="payedit" data-i18n="noteSave">Save</button>
+            <button type="button" id="pay-addr-clear" class="payedit payclear" data-i18n="payClear">Clear</button>
+            <select id="pay-saved" class="paysaved" hidden></select>
+          </div>
+          <div class="payaddrl" id="pay-addr-locked" hidden>
+            <span class="payaddr-name" id="pay-addr-name" hidden></span>
+            <code class="payaddr-text" id="pay-addr-short" dir="ltr"></code>
+            <button type="button" id="pay-addr-change" class="payedit" data-i18n="payChange">Change</button>
+          </div>
+          <label data-i18n="payAmount"></label>
+          <div class="payrow">
+            <input id="pay-amount" dir="ltr" inputmode="decimal" value="10">
+            <select id="pay-fiat" aria-label="Currency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <label data-i18n="payToken">Token</label>
+          <div class="tokenseg paytokens" id="pay-tokens" role="group"></div>
+          <label data-i18n="payLabel"></label>
+          <input id="pay-label" dir="auto" maxlength="64" autocomplete="off" data-i18n-placeholder="payLabelPh">
+          <label data-i18n="payMessage"></label>
+          <input id="pay-message" dir="auto" maxlength="160" autocomplete="off" data-i18n-placeholder="payMessagePh">
+          <button type="submit" id="pay-create" data-i18n="payCreate"></button>
+        </form>
+        <div id="pay-summary" class="paysummary" hidden>
+          <span class="paysummary-text" id="pay-summary-text"></span>
+          <div class="paysummary-actions">
+            <button type="button" id="pay-edit" class="payedit" data-i18n="payEdit"></button>
+            <button type="button" id="pay-cancel" class="payedit paycancel" data-i18n="payCancel"></button>
+          </div>
+        </div>
+        <p class="fine alert" id="pay-error" role="alert" hidden></p>
+        <div id="pay-out" hidden>
+          <div id="pay-head" class="payhead">
+            <p class="k payhead-k" data-i18n="payReceive"></p>
+            <div class="payamountrow">
+              <img id="pay-token-logo" class="paylogo" alt="" hidden>
+              <p class="big num pay-big" id="pay-amount-out"></p>
+            </div>
+            <p class="fine pay-rate" id="pay-rate-line"></p>
+            <p class="fine payfresh" id="pay-fresh"></p>
+          </div>
+          <div id="pay-qr-wrap" class="payqr-wrap">
+            <div class="payqr" id="pay-qr"></div>
+            <p class="fine paycenter payscanany" data-i18n="payScanAny"></p>
+            <div class="paytimer" id="pay-timer">
+              <svg viewBox="0 0 36 36" class="payring" aria-hidden="true">
+                <circle class="payring-bg" cx="18" cy="18" r="15.5"></circle>
+                <circle class="payring-fg" id="pay-ring-fg" cx="18" cy="18" r="15.5"></circle>
+              </svg>
+              <span class="paytimer-num num" id="pay-timer-num"></span>
+            </div>
+            <p class="fine paycenter payexpired" id="pay-expired" data-i18n="payExpiredQuote" hidden></p>
+            <p class="fine paycenter" data-i18n="payScan"></p>
+            <div class="payactions">
+              <button type="button" id="pay-copy" class="paybtn">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5V4.5a1.5 1.5 0 0 1 1.5-1.5h6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                <span data-i18n="payCopy"></span>
+              </button>
+              <button type="button" id="pay-save" class="paybtn">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5.6" cy="6.4" r="1" fill="currentColor"/><path d="M3 11.2l3.2-3 2.4 2.2 2.3-2.4L14 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="paySaveImg"></span>
+              </button>
+              <button type="button" id="pay-refresh" class="paybtn">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3.5H9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="payRefresh"></span>
+              </button>
+            </div>
+            <button type="button" id="pay-show" class="payshow" data-i18n="payShow"></button>
+            <button type="button" id="pay-demo" class="paydemo" data-i18n="simulatePay" hidden></button>
+            <button type="button" id="pay-test-wallet" class="paydemo" data-i18n="payTestWallet" hidden></button>
+            <div id="devnet-fund" class="devnet-fund" hidden>
+              <p class="fine" id="devnet-fund-text"></p>
+              <code id="devnet-fund-addr" dir="ltr"></code>
+              <button type="button" id="devnet-fund-check" class="paynew" data-i18n="devnetCheck"></button>
+            </div>
+            <div id="pay-partial" class="paypartial" hidden>
+              <p class="paypartial-text" id="pay-partial-text"></p>
+              <button type="button" id="pay-accept" class="paynew" data-i18n="payAccept"></button>
+            </div>
+            <p class="fine paystatus" id="pay-status" aria-live="polite"></p>
+          </div>
+          <div id="pay-paid" class="paypaid" hidden>
+            <div class="paycheck">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="paycheck-ring" cx="24" cy="24" r="21"></circle>
+                <path class="paycheck-mark" d="M14.5 24.5l6.5 6.5 12-13"></path>
+              </svg>
+            </div>
+            <p class="paypaid-title" id="pay-paid-title" data-i18n="payPaidTitle"></p>
+            <p class="paypaid-requested" id="pay-paid-requested"></p>
+            <p class="paypaid-amount num" id="pay-paid-amount"></p>
+            <p class="paypaid-extra" id="pay-paid-extra" hidden></p>
+            <p class="paypaid-demo" id="pay-paid-demo" data-i18n="demoTag" hidden></p>
+            <p class="paypaid-label" id="pay-paid-label" hidden></p>
+            <p class="paypaid-time num" id="pay-paid-time"></p>
+            <p class="paypaid-meta">
+              <a id="pay-paid-sig" target="_blank" rel="noopener" dir="ltr" hidden></a>
+              <span id="pay-paid-txcount" hidden></span>
+            </p>
+            <div class="paypaid-actions">
+              <button type="button" id="pay-wallet" class="paynew" data-i18n="seeInWallet"></button>
+              <button type="button" id="pay-new" class="paynew" data-i18n="payNew"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-what" role="tabpanel" hidden>
+        <p class="k" id="trend-label" data-i18n="trending" hidden></p>
+        <div id="chips" class="chips" hidden></div>
+        <p class="hint" id="trend-hint"></p>
+        <div class="modes" role="group">
+          <button type="button" id="mode-dream" class="on" data-i18n="modeDream"></button>
+          <button type="button" id="mode-swap" data-i18n="modeSwap"></button>
+          <button type="button" id="mode-size" data-i18n="modeSize"></button>
+        </div>
+
+        <form id="form-dream" class="stack"><label data-i18n="dreamAmount"></label><input id="dream-usd" dir="ltr" inputmode="decimal" value="100"><label data-i18n="dreamCoin"></label><div class="combo" id="combo-dream"><input id="dream-coin" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh"><div class="menu" hidden></div></div><label data-i18n="dreamDateLabel"></label><div class="datepick" id="dream-pick"><span class="dpick-wrap"><select id="dp-d"></select><button type="button" class="dpick" data-for="dp-d"></button></span><span class="dpick-wrap"><select id="dp-m"></select><button type="button" class="dpick" data-for="dp-m"></button></span><span class="dpick-wrap"><select id="dp-y"></select><button type="button" class="dpick" data-for="dp-y"></button></span></div><div class="quickdates" id="dream-quick"></div><button type="submit" data-i18n="dreamSee"></button></form>
+
+        <form id="form-swap" class="stack" hidden>
+          <label data-i18n="amount"></label>
+          <input id="swap-usd" dir="ltr" inputmode="decimal" value="100">
+          <label data-i18n="date"></label>
+          <div class="datefield">
+            <div class="datepick" id="swap-pick"><span class="dpick-wrap"><select id="sp-d"></select><button type="button" class="dpick" data-for="sp-d"></button></span><span class="dpick-wrap"><select id="sp-m"></select><button type="button" class="dpick" data-for="sp-m"></button></span><span class="dpick-wrap"><select id="sp-y"></select><button type="button" class="dpick" data-for="sp-y"></button></span></div>
+            <div id="popover" class="popover" hidden></div>
+          </div>
+          <label data-i18n="bought"></label>
+          <div class="combo" id="combo-a">
+            <input id="swap-a" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh">
+            <div class="menu" hidden></div>
+          </div>
+          <label data-i18n="instead"></label>
+          <div class="combo" id="combo-b">
+            <input id="swap-b" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh">
+            <div class="menu" hidden></div>
+          </div>
+          <button type="submit" data-i18n="see"></button>
+        </form>
+
+        <form id="form-size" class="stack" hidden>
+          <label data-i18n="amount"></label>
+          <input id="size-usd" dir="ltr" inputmode="decimal" value="100">
+          <label data-i18n="holdCoin"></label>
+          <div class="combo" id="combo-hold">
+            <input id="size-hold" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh">
+            <div class="menu" hidden></div>
+          </div>
+          <label data-i18n="targetCoin"></label>
+          <div class="combo" id="combo-target">
+            <input id="size-target" dir="ltr" autocomplete="off" data-i18n-placeholder="searchPh">
+            <div class="menu" hidden></div>
+          </div>
+          <button type="submit" data-i18n="see"></button>
+        </form>
+
+        <p class="k" data-i18n="resultLabel"></p>
+        <div id="answer-box" class="answerbox">
+          <p id="answer" class="answer"></p>
+          <p class="share-row" aria-live="polite"><button type="button" id="share-answer" class="texty" hidden data-i18n="shareImage"></button></p>
+          <p id="answer-dim" class="dimnote" data-i18n="dimNote" hidden></p>
+          <div id="answer-nums" class="nums"></div>
+        </div>
+        <div id="coin-card" class="coincard" hidden></div>
+        <p class="fine"><a href="https://www.coingecko.com/" target="_blank" rel="noopener" data-i18n="cgLink"></a></p>
+      </section>
+
+      <section id="panel-sol" role="tabpanel" hidden>
+        <p class="fine" data-i18n="solLead"></p>
+        <div id="sol-card" class="sol-card" hidden></div>
+        <h2 class="sub" data-i18n="ecoNet"></h2>
+        <div id="eco-net" class="econet"></div>
+        <h2 class="sub" data-i18n="solTop"></h2>
+        <ol id="sol-top" class="movers"></ol>
+        <h2 class="sub" data-i18n="ecoSectors"></h2>
+        <ol id="eco-sectors" class="movers"></ol>
+        <p class="fine" data-i18n="ecoSectorsNote"></p>
+        <h2 class="sub" data-i18n="ecoPools"></h2>
+        <ol id="eco-pools" class="movers"></ol>
+        <p class="fine" data-i18n="ecoPoolsNote"></p>
+        <h2 class="sub" data-i18n="moversWeek"></h2>
+        <ol id="movers-week" class="movers"></ol>
+        <p class="fine movers-none" id="movers-week-none" data-i18n="moversNoneUp" hidden></p>
+        <h2 class="sub" data-i18n="moversMonth"></h2>
+        <ol id="movers-month" class="movers"></ol>
+        <p class="fine movers-none" id="movers-month-none" data-i18n="moversNoneUp" hidden></p>
+        <p class="fine" id="movers-src"></p>
+        <p class="fine" data-i18n="moversNote"></p>
+        <div id="sol-stake"></div>
+      </section>
+
+      <section id="panel-learn" role="tabpanel" hidden>
+        <div class="learn-head">
+          <h2 data-i18n="tabLearn"></h2>
+          <div class="learn-head-actions">
+            <button type="button" id="guide-open" class="texty" data-i18n="showGuide"></button>
+            <button type="button" id="learn-close" class="texty" data-i18n="close"></button>
+          </div>
+        </div>
+        <p class="fine" data-i18n="learnLead"></p>
+        <details class="lcard" open>
+          <summary class="lcard-head"><span class="lnum">1</span><h3 data-i18n="l1Title"></h3></summary>
+          <p data-i18n="l1a"></p>
+          <p data-i18n="l1b"></p>
+          <p data-i18n="l1c"></p>
+        </details>
+        <details class="lcard">
+          <summary class="lcard-head"><span class="lnum">2</span><h3 data-i18n="l2Title"></h3></summary>
+          <dl class="ldefs">
+            <div><dt data-i18n="lnPrice"></dt><dd data-i18n="lnPriceD"></dd></div>
+            <div><dt data-i18n="lnChg24"></dt><dd data-i18n="lnChg24D"></dd></div>
+            <div><dt data-i18n="lnChgLong"></dt><dd data-i18n="lnChgLongD"></dd></div>
+            <div><dt data-i18n="lnRange"></dt><dd data-i18n="lnRangeD"></dd></div>
+            <div><dt data-i18n="lnMcap"></dt><dd data-i18n="lnMcapD"></dd></div>
+            <div><dt data-i18n="lnRank"></dt><dd data-i18n="lnRankD"></dd></div>
+            <div><dt data-i18n="lnBtcDom"></dt><dd data-i18n="lnBtcDomD"></dd></div>
+            <div><dt data-i18n="lnVol"></dt><dd data-i18n="lnVolD"></dd></div>
+            <div><dt data-i18n="lnFng"></dt><dd data-i18n="lnFngD"></dd></div>
+            <div><dt data-i18n="lnWorth"></dt><dd data-i18n="lnWorthD"></dd></div>
+            <div><dt data-i18n="lnLiq"></dt><dd data-i18n="lnLiqD"></dd></div>
+            <div><dt data-i18n="lnPoolAge"></dt><dd data-i18n="lnPoolAgeD"></dd></div>
+            <div><dt data-i18n="lnSupply"></dt><dd data-i18n="lnSupplyD"></dd></div>
+            <div><dt data-i18n="lnMint"></dt><dd data-i18n="lnMintD"></dd></div>
+            <div><dt data-i18n="lnFreeze"></dt><dd data-i18n="lnFreezeD"></dd></div>
+            <div><dt data-i18n="lnTps"></dt><dd data-i18n="lnTpsD"></dd></div>
+            <div><dt data-i18n="lnFee"></dt><dd data-i18n="lnFeeD"></dd></div>
+            <div><dt data-i18n="lnStake"></dt><dd data-i18n="lnStakeD"></dd></div>
+          </dl>
+        </details>
+        <details class="lcard">
+          <summary class="lcard-head"><span class="lnum">3</span><h3 data-i18n="l3Title"></h3></summary>
+          <p data-i18n="l3a"></p>
+          <p data-i18n="l3b"></p>
+          <p data-i18n="l3c"></p>
+        </details>
+        <details class="lcard">
+          <summary class="lcard-head"><span class="lnum">4</span><h3 data-i18n="l4Title"></h3></summary>
+          <ul class="lsafe">
+            <li data-i18n="lsafe1"></li>
+            <li data-i18n="lsafe2"></li>
+            <li data-i18n="lsafe3"></li>
+            <li data-i18n="lsafe4"></li>
+            <li data-i18n="lsafe5"></li>
+            <li data-i18n="lsafe6"></li>
+          </ul>
+        </details>
+        <div class="news learn">
+          <h2 data-i18n="learnMoreTitle"></h2>
+          <ul id="learn-list"></ul>
+          <p class="fine"><a href="https://www.coingecko.com/learn" target="_blank" rel="noopener" data-i18n="learnMore"></a></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" id="ticker" hidden>
+      <div class="ticker-track" id="ticker-track" dir="ltr"></div>
+    </div>
+
+    <div class="alert-pop" id="alert-pop" hidden>
+      <div class="alert-card" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+        <p class="alert-title" id="alert-title"></p>
+        <p class="alert-now num" id="alert-now"></p>
+        <div class="alert-dir">
+          <button type="button" id="alert-above"></button>
+          <button type="button" id="alert-below"></button>
+        </div>
+        <input id="alert-price" type="number" inputmode="decimal" step="any" min="0" dir="ltr" autocomplete="off">
+        <div class="alert-actions">
+          <button type="button" id="alert-cancel" class="texty"></button>
+          <button type="button" id="alert-del" class="texty"></button>
+          <button type="button" id="alert-save" class="texty"></button>
+        </div>
+        <p class="alert-note" id="alert-note"></p>
+      </div>
+    </div>
+    <div class="alert-toast" id="alert-toast" hidden>
+      <span id="alert-toast-text"></span>
+      <button type="button" id="alert-toast-x" class="texty" aria-label="Close">×</button>
+    </div>
+    <div class="guide-pop" id="guide" hidden>
+      <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+        <h3 id="guide-title"></h3>
+        <p class="guide-step" id="guide-step"></p>
+        <div class="guide-dots" id="guide-dots" aria-hidden="true"></div>
+        <div class="guide-actions">
+          <button type="button" id="guide-skip" class="texty" data-i18n="guideSkip"></button>
+          <button type="button" id="guide-never" class="texty" data-i18n="guideNever"></button>
+          <span class="guide-grow"></span>
+          <button type="button" id="guide-back" class="texty" data-i18n="guideBack" hidden></button>
+          <button type="button" id="guide-next" class="texty" data-i18n="guideNext"></button>
+        </div>
+      </div>
+    </div>
+    <div class="alert-pop" id="tx-pop" hidden>
+      <div class="alert-card">
+        <p class="alert-title" id="tx-title" dir="ltr"></p>
+        <div class="tx-detail" id="tx-detail"></div>
+        <div class="alert-actions">
+          <button type="button" id="tx-close" class="texty" data-i18n="close"></button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <a href="https://www.coingecko.com/" target="_blank" rel="noopener" data-i18n="pricesBy"></a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener" data-i18n="chainBy"></a>
+    </footer>
+  </main>
+  <!-- Web-demo only guided tour: hidden in the Windows host (shell-layer/app/py), on narrow screens and in RTL. -->
+  <aside id="showcase" class="sg-showcase" aria-label="About SolGlance and how to try it">
+    <div class="sg-glow" aria-hidden="true"></div>
+    <div class="sg-inner">
+      <span class="sg-pill"><i class="sg-dot" aria-hidden="true"></i>Windows Desktop Widget · Live Browser Preview</span>
+      <h2 class="sg-title">SolGlance</h2>
+      <p class="sg-sub">An always-on Windows desktop widget for live CoinGecko prices, Solana wallets, and instant Solana Pay checkout. The interactive card on the right is the real widget <span class="sg-arrow" aria-hidden="true">→</span></p>
+      <p class="sg-eyebrow">TRY IT IN 60 SECONDS</p>
+      <ol class="sg-steps">
+        <li class="sg-step"><span class="sg-num">01</span><div class="sg-body"><strong>Test a real Devnet payment</strong><span>Click <b>Settings</b> (sliders icon) → <b>Network → Devnet</b>, open <b>Request</b>, pick <b>SOL</b>, click <b>Create request</b>, then <b>Pay with a test wallet (Devnet)</b> to watch live on-chain confirmation.</span></div></li>
+        <li class="sg-step"><span class="sg-num">02</span><div class="sg-body"><strong>Open the 8-language Customer Display</strong><span>During any payment request, click <b>Show to customer</b> to launch the live counter screen (EN, ES, PT, TR, ZH, HI, FA, AR).</span></div></li>
+        <li class="sg-step"><span class="sg-num">03</span><div class="sg-body"><strong>Try the "What if" calculator</strong><span>Compare historical CoinGecko returns (<em>If I had bought</em>, <em>Instead of</em>, <em>Reached size</em>) and generate a shareable card.</span></div></li>
+        <li class="sg-step"><span class="sg-num">04</span><div class="sg-body"><strong>Explore the Planet Clock &amp; <code>?</code> Learn</strong><span>Click the solar-system clock on <b>Home</b> for real planetary orbits, or tap <code>?</code> in the top bar to learn every metric.</span></div></li>
+      </ol>
+      <div class="sg-foot sg-desktop">
+      <button type="button" class="sg-thumb" id="sg-thumb" aria-haspopup="dialog" aria-controls="sg-lightbox" aria-label="Zoom the Windows desktop preview">
+      <img src="desktop-preview.webp" width="1200" height="675" alt="SolGlance widget floating on a Windows desktop" loading="lazy" decoding="async">
+      <span class="sg-zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </button>
+      <p class="sg-foot-text">On Windows, SolGlance floats over your desktop or collapses to a slim bar — click to preview both.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="ctx-menu" id="ctx-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-ctx="refresh" data-i18n="refresh">Refresh</button>
+    <button type="button" role="menuitem" data-ctx="settings" data-i18n="settings">Settings</button>
+    <button type="button" role="menuitem" data-ctx="learn" data-i18n="tabLearn">Learn</button>
+    <button type="button" role="menuitem" data-ctx="pin" data-i18n="pinOn" hidden></button>
+  </div>
+  <script type="module" src="app.js"></script>
+  <dialog id="sg-lightbox" class="sg-lightbox" aria-label="SolGlance on a Windows desktop">
+  <div class="sg-lightbox-bar">
+    <div class="sg-lightbox-tabs" role="group" aria-label="Desktop preview mode">
+      <button type="button" class="sg-lightbox-tab is-active" data-idx="0" aria-pressed="true">Full widget</button>
+      <button type="button" class="sg-lightbox-tab" data-idx="1" aria-pressed="false">Collapsed bar</button>
+    </div>
+    <span class="sg-lightbox-count" id="sg-lightbox-count">1 / 2</span>
+  </div>
+  <button type="button" class="sg-lightbox-close" aria-label="Close preview">×</button>
+  <div class="sg-lightbox-stage">
+    <button type="button" class="sg-lightbox-nav sg-lightbox-prev" id="sg-lightbox-prev" aria-label="Previous preview">&#8249;</button>
+    <img id="sg-lightbox-img" src="desktop-preview.webp" width="1200" height="675" alt="SolGlance widget floating on a Windows desktop">
+    <button type="button" class="sg-lightbox-nav sg-lightbox-next" id="sg-lightbox-next" aria-label="Next preview">&#8250;</button>
+  </div>
+  <p class="sg-lightbox-cap" id="sg-lightbox-cap">Full widget pinned to your Windows desktop — click &#8250; to see the collapsed bar.</p>
+  </dialog>
+  <script>
+  (function () {
+  var thumb = document.getElementById('sg-thumb');
+  var dialog = document.getElementById('sg-lightbox');
+  if (!thumb || !dialog) return;
+  
+  var closeBtn = dialog.querySelector('.sg-lightbox-close');
+  
+  function open() {
+  if (typeof dialog.showModal === 'function') {
+  if (!dialog.open) dialog.showModal();
+  } else {
+  dialog.setAttribute('open', '');
+  }
+  }
+  
+  function close() {
+  if (typeof dialog.close === 'function' && dialog.open) {
+  dialog.close();
+  } else {
+  dialog.removeAttribute('open');
+  thumb.focus();
+  }
+  }
+  
+  thumb.addEventListener('click', open);
+  
+  if (closeBtn) closeBtn.addEventListener('click', close);
+
+  var lbSlides = [
+    {
+      src: 'desktop-preview.webp',
+      alt: 'SolGlance widget floating on a Windows desktop',
+      cap: 'Full widget pinned to your Windows desktop — click \u203A to see the collapsed bar.'
+    },
+    {
+      src: 'desktop-preview-collapsed.webp',
+      alt: 'SolGlance collapsed into a slim bar on a Windows desktop',
+      cap: 'Collapsed bar mode — folds into a slim top-right pill so it stays out of your way.'
+    }
+  ];
+  var lbIdx = 0;
+  var lbImg = document.getElementById('sg-lightbox-img');
+  var lbCap = document.getElementById('sg-lightbox-cap');
+  var lbCount = document.getElementById('sg-lightbox-count');
+  var lbTabs = dialog.querySelectorAll('.sg-lightbox-tab');
+  var lbPrev = document.getElementById('sg-lightbox-prev');
+  var lbNext = document.getElementById('sg-lightbox-next');
+
+  function showSlide(nextIdx) {
+    lbIdx = (nextIdx + lbSlides.length) % lbSlides.length;
+    var s = lbSlides[lbIdx];
+    if (lbImg) { lbImg.src = s.src; lbImg.alt = s.alt; }
+    if (lbCap) lbCap.textContent = s.cap;
+    if (lbCount) lbCount.textContent = (lbIdx + 1) + ' / ' + lbSlides.length;
+    lbTabs.forEach(function (b, i) {
+      var active = i === lbIdx;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  lbTabs.forEach(function (btn, i) {
+    btn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(i); });
+  });
+  if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); showSlide(lbIdx - 1); });
+  if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); showSlide(lbIdx + 1); });
+  dialog.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); showSlide(lbIdx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(lbIdx - 1); }
+  });
+  
+  dialog.addEventListener('click', function (e) {
+  if (e.target === dialog) close();
+  });
+  
+  dialog.addEventListener('close', function () {
+  thumb.focus();
+  });
+  })();
+  </script>
+</body>
+</html>

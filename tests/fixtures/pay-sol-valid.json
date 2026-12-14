@@ -1,0 +1,38 @@
+{
+  "blockTime": 1796800000,
+  "slot": 300000000,
+  "transaction": {
+    "signatures": ["5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW"],
+    "message": {
+      "accountKeys": [
+        {"pubkey": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA", "signer": true, "writable": true, "source": "transaction"},
+        {"pubkey": "FCjWV8NQraH5j9xqPVm3i7gH92dkybGTGCoGuza6n8Qa", "signer": false, "writable": true, "source": "transaction"},
+        {"pubkey": "E9Kp2vBzUoJqvYqYzHn1TzS4vB7wC9oPqR2sT3uV4wX5", "signer": false, "writable": false, "source": "transaction"},
+        {"pubkey": "11111111111111111111111111111111", "signer": false, "writable": false, "source": "transaction"}
+      ],
+      "instructions": [
+        {
+          "program": "system",
+          "programId": "11111111111111111111111111111111",
+          "parsed": {
+            "type": "transfer",
+            "info": {
+              "destination": "FCjWV8NQraH5j9xqPVm3i7gH92dkybGTGCoGuza6n8Qa",
+              "lamports": 50000000,
+              "source": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA"
+            }
+          },
+          "stackHeight": null
+        }
+      ]
+    }
+  },
+  "meta": {
+    "err": null,
+    "fee": 5000,
+    "preBalances": [1000000000, 0, 0, 1],
+    "postBalances": [949995000, 50000000, 0, 1],
+    "preTokenBalances": [],
+    "postTokenBalances": []
+  }
+}

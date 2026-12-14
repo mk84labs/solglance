@@ -1,0 +1,74 @@
+{
+  "blockTime": 1796800010,
+  "slot": 300000010,
+  "transaction": {
+    "signatures": ["3xY8nQ2wEr7tYuIo9pAsDfGh5jKlZxCvBnM4bV6cX8zA1sD3fG5hJ7kL9mN2pQ4rT6uW8yE"],
+    "message": {
+      "accountKeys": [
+        {"pubkey": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA", "signer": true, "writable": true, "source": "transaction"},
+        {"pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "signer": false, "writable": false, "source": "transaction"},
+        {"pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM", "signer": true, "writable": true, "source": "transaction"},
+        {"pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", "signer": false, "writable": true, "source": "transaction"},
+        {"pubkey": "FCjWV8NQraH5j9xqPVm3i7gH92dkybGTGCoGuza6n8Qa", "signer": false, "writable": false, "source": "transaction"},
+        {"pubkey": "E9Kp2vBzUoJqvYqYzHn1TzS4vB7wC9oPqR2sT3uV4wX5", "signer": false, "writable": false, "source": "transaction"},
+        {"pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "signer": false, "writable": false, "source": "transaction"}
+      ],
+      "instructions": [
+        {
+          "program": "spl-token",
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "parsed": {
+            "type": "transferChecked",
+            "info": {
+              "source": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+              "destination": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+              "authority": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA",
+              "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "tokenAmount": {
+                "amount": "12500000",
+                "decimals": 6,
+                "uiAmount": 12.5,
+                "uiAmountString": "12.5"
+              }
+            }
+          },
+          "stackHeight": null
+        }
+      ]
+    }
+  },
+  "meta": {
+    "err": null,
+    "fee": 5000,
+    "preBalances": [2000000000, 0, 2039280, 2039280, 0, 0, 1],
+    "postBalances": [1994995000, 0, 2039280, 2039280, 0, 0, 1],
+    "preTokenBalances": [
+      {
+        "accountIndex": 2,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA",
+        "uiTokenAmount": {"amount": "50000000", "decimals": 6, "uiAmount": 50.0, "uiAmountString": "50"}
+      },
+      {
+        "accountIndex": 3,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "FCjWV8NQraH5j9xqPVm3i7gH92dkybGTGCoGuza6n8Qa",
+        "uiTokenAmount": {"amount": "0", "decimals": 6, "uiAmount": 0.0, "uiAmountString": "0"}
+      }
+    ],
+    "postTokenBalances": [
+      {
+        "accountIndex": 2,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "8Ck9n4XG3KQJk7sVf3VRiBzWfca1jtGzPWV7d1QfK2fA",
+        "uiTokenAmount": {"amount": "37500000", "decimals": 6, "uiAmount": 37.5, "uiAmountString": "37.5"}
+      },
+      {
+        "accountIndex": 3,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "FCjWV8NQraH5j9xqPVm3i7gH92dkybGTGCoGuza6n8Qa",
+        "uiTokenAmount": {"amount": "12500000", "decimals": 6, "uiAmount": 12.5, "uiAmountString": "12.5"}
+      }
+    ]
+  }
+}
