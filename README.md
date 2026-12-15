@@ -12,6 +12,7 @@
     <a href="#quick-start">Quick Start</a> ·
     <a href="https://github.com/mk84labs/solglance">Repository</a>
   </p>
+  <p>▶ Demo video: <a href="https://x.com/MK84Labs/status/2132939247392878699">https://x.com/MK84Labs/status/2132939247392878699</a></p>
   <p><sub>Built for the CoinGecko x Superteam "Long Tail" hackathon, Consumer Apps track.</sub></p>
 </div>
 
